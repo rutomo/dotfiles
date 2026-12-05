@@ -9,17 +9,14 @@ in
   home.homeDirectory = "/Users/rutomo";
   home.stateVersion = "24.11";
   home.packages = with pkgs; [
-    # cli i use constantly
-    ripgrep   # fast search
-    fd        # fast find
-    fzf       # fuzzy finder
-    jq        # json on the command line
+    ripgrep
+    fd
+    fzf
+    jq
     lazygit
     neovim
-    fnm       # per-project node version manager
-    antigravity  # google's agentic dev platform, replaces gemini-cli
-    # the font everything renders in
-    nerd-fonts.hack
+    fnm
+    antigravity
   ];
   fonts.fontconfig.enable = true;
   home.sessionVariables = {
@@ -29,8 +26,8 @@ in
 
   programs.zsh = {
     enable = true;
-    autosuggestion.enable = true;      # ghost text from history
-    syntaxHighlighting.enable = true;  # commands turn green when valid
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
     initContent = ''
       export PATH="/opt/podman/bin:$PATH"
       bindkey '^f' autosuggest-accept
@@ -61,7 +58,6 @@ in
     };
   };
 
-  # Edit-in-place: the real file stays in my repo, ~/.config just points at it.
   home.file.".config/wezterm".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/wezterm";
   home.file.".config/nvim".source =
@@ -90,6 +86,5 @@ in
 
   home.activation.linkKubectl = config.lib.dag.entryAfter ["writeBoundary"] ''
     $DRY_RUN_CMD ln -sf /usr/local/opt/kubernetes-cli@1.34/bin/kubectl /usr/local/bin/kubectl
-    $DRY_RUN_CMD chmod +x /usr/local/bin/kubectl
   '';
 }
