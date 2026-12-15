@@ -1,4 +1,8 @@
-{ ... }:
+{ pkgs, ... }:
+
+let
+  finderListView = "Nlsv";
+in
 
 {
   nix.enable = true;
@@ -13,16 +17,19 @@
   system.defaults = {
     NSGlobalDomain = {
       AppleInterfaceStyle = "Dark";
-      KeyRepeat = 2;          # fast key repeat
-      InitialKeyRepeat = 15;  # short delay before repeat
-      _HIHideMenuBar = true;  # auto-hide the menu bar
+      KeyRepeat = 2;
+      InitialKeyRepeat = 15;
+      _HIHideMenuBar = true;
       AppleShowAllExtensions = true;
     };
     dock.autohide = true;
-    finder.FXPreferredViewStyle = "Nlsv";  # list view by default
-    finder.CreateDesktop = false;          # clean desktop
-    trackpad.Clicking = true;              # tap to click
+    finder.FXPreferredViewStyle = finderListView;
+    finder.CreateDesktop = false;
+    trackpad.Clicking = true;
   };
+  fonts.packages = [
+    pkgs.nerd-fonts.hack
+  ];
   nix-homebrew = {
     enable = true;
     user = "rutomo";
@@ -30,7 +37,7 @@
   };
   homebrew = {
     enable = true;
-    onActivation.cleanup = "zap";  # remove anything not listed here
+    onActivation.cleanup = "zap";
     onActivation.autoUpdate = true;
     onActivation.extraFlags = [ "--force" ];
     taps = [
@@ -39,7 +46,6 @@
       "siderolabs/tap"
     ];
     brews = [
-      "herdr"
       "actionlint"
       "age"
       "autoconf"
