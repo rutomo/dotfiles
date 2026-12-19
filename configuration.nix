@@ -68,7 +68,6 @@ in
       "herdr"
       "icu4c@77"
       "kubeconform"
-      "kubectl-cnpg"
       "kubernetes-cli@1.34"
       "kubeseal"
       "libassuan"

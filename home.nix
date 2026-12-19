@@ -13,6 +13,7 @@ in
     fd
     fzf
     jq
+    kubectl-cnpg
     lazygit
     neovim
     fnm
